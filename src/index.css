@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* Base Body Styles */
+body {
+  background-color: #080B10; /* Dark premium corporate default when class is dark */
+  color: #E2E8F0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition-property: color, background-color, border-color;
+  transition-duration: 350ms;
+  overflow-x: hidden;
+}
+
+body.light {
+  background-color: #F8FAFC;
+  color: #1E293B;
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: rgba(13, 17, 28, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.light .glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.glass-card {
+  background: rgba(22, 28, 45, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Muted Amber Glow Borders */
+.glow-border-cyan:hover {
+  box-shadow: 0 0 20px -8px rgba(6, 182, 212, 0.1);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+.glow-border-orange:hover {
+  box-shadow: 0 0 20px -8px rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+/* Custom Mesh Gradient Backgrounds */
+.bg-gradient-mesh {
+  background-color: #05070F;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.02) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.03) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(13, 17, 28, 0.15) 0px, transparent 60%);
+}
+
+.light .bg-gradient-mesh {
+  background-color: #F8FAFC;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.01) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.02) 0px, transparent 45%),
+    radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.01) 0px, transparent 50%) !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+}
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+/* Typing indicator dot bounces */
+.typing-dot {
+  animation: typing-bounce 1.4s infinite both;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Custom animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.02); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+
+@keyframes slide-up-drawer {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up-drawer 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   LIGHT MODE STYLE TRANSLATORS
+   Translates slate dark classes into crisp, premium light mode corporate palettes
+   ========================================================================== */
+
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light .text-white,
+.light .text-slate-100,
+.light .text-slate-200 {
+  color: #0F172A !important;
+}
+
+.light p,
+.light .text-slate-300,
+.light .text-slate-350,
+.light .text-slate-400,
+.light .text-slate-450 {
+  color: #475569 !important;
+}
+
+.light .text-slate-500,
+.light .text-slate-550,
+.light .text-slate-600,
+.light .text-slate-650 {
+  color: #64748B !important;
+}
+
+/* Card Panel Background Maps */
+.light .bg-slate-900,
+.light .bg-slate-900\/35,
+.light .bg-slate-950,
+.light .bg-slate-950\/20,
+.light .bg-slate-950\/40,
+.light .bg-slate-950\/60,
+.light .bg-slate-950\/80,
+.light .bg-\[\#151c2e\],
+.light .bg-\[\#141b2c\],
+.light .bg-\[\#0d1322\],
+.light .bg-\[\#0b101c\] {
+  background-color: #FFFFFF !important;
+}
+
+.light .bg-slate-950\/25,
+.light .bg-slate-900\/50,
+.light .bg-\[\#151c2e\]\/25,
+.light .bg-slate-950\/25 {
+  background-color: #F1F5F9 !important;
+}
+
+/* Border overlays to clean grays */
+.light .border-white\/5,
+.light .border-white\/10,
+.light .border-slate-900\/50,
+.light .border-slate-800,
+.light .border-slate-750 {
+  border-color: #E2E8F0 !important;
+}
+
+.light .border-cyan-500\/20,
+.light .border-cyan-500\/30 {
+  border-color: rgba(6, 182, 212, 0.3) !important;
+}
+
+.light .border-amber-500\/20,
+.light .border-amber-500\/25,
+.light .border-amber-500\/40,
+.light .border-amber-500\/50,
+.light .border-amber-500\/55 {
+  border-color: rgba(217, 119, 6, 0.3) !important;
+}
+
+/* Input boxes overrides */
+.light input,
+.light textarea,
+.light select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #E2E8F0 !important;
+}
+.light input:focus,
+.light textarea:focus {
+  border-color: #D97706 !important;
+}
+.light .placeholder-slate-400::placeholder {
+  color: #94A3B8 !important;
+}
+.light .bg-slate-950\/60 {
+  background-color: #F1F5F9 !important;
+}
+.light .bg-slate-950\/40 {
+  background-color: #F8FAFC !important;
+}
