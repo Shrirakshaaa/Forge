@@ -39,14 +39,14 @@ export default function Testimonials() {
   ];
 
   return (
-    <div className="space-y-12 pb-16 text-left">
+    <div className="space-y-12 pb-16 text-left text-slate-100">
       {/* Banner */}
       <section className="bg-slate-900 text-white rounded-3xl p-8 md:p-12 shadow-xl bg-gradient-to-br from-slate-950 to-slate-900 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute right-0 top-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl"></div>
         <div className="relative max-w-2xl space-y-4">
-          <span className="text-orange-500 font-bold uppercase tracking-wider text-xs px-3 py-1 bg-orange-500/10 rounded-full border border-orange-500/25">Client & Candidate Stories</span>
+          <span className="text-amber-500 font-bold uppercase tracking-wider text-xs px-3 py-1 bg-amber-500/10 rounded-full border border-amber-500/20">Client & Candidate Stories</span>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black">Trusted Testimonials</h1>
-          <p className="text-slate-300 md:text-lg">
+          <p className="text-slate-400 md:text-lg">
             Hear from the business owners and professional candidates we have supported across India since 2016.
           </p>
         </div>
@@ -60,10 +60,10 @@ export default function Testimonials() {
             <div key={i} className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-750 shadow-sm flex flex-col justify-between relative">
               <Quote className="absolute right-6 top-6 text-slate-100 dark:text-slate-700/40 w-12 h-12 -z-0" />
               <div className="space-y-4 relative z-10">
-                <div className="flex gap-0.5 text-orange-500">
+                <div className="flex gap-0.5 text-amber-500">
                   {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 italic leading-relaxed">
+                <p className="text-xs text-slate-655 dark:text-slate-300 italic leading-relaxed">
                   "{t.quote}"
                 </p>
               </div>
@@ -82,12 +82,12 @@ export default function Testimonials() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {candidateTestimonials.map((t, i) => (
             <div key={i} className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between relative">
-              <Quote className="absolute right-6 top-6 text-slate-200 dark:text-slate-800/40 w-12 h-12 -z-0" />
+              <Quote className="absolute right-6 top-6 text-slate-205 dark:text-slate-800/40 w-12 h-12 -z-0" />
               <div className="space-y-4 relative z-10">
                 <div className="flex gap-0.5 text-cyan-500">
                   {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 italic leading-relaxed">
+                <p className="text-xs text-slate-655 dark:text-slate-300 italic leading-relaxed">
                   "{t.quote}"
                 </p>
               </div>

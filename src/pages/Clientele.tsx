@@ -16,14 +16,14 @@ export default function Clientele({ onNavigate }: ClienteleProps) {
   ];
 
   return (
-    <div className="space-y-12 pb-16 text-left">
+    <div className="space-y-12 pb-16 text-left text-slate-100">
       {/* Banner */}
       <section className="bg-slate-900 text-white rounded-3xl p-8 md:p-12 shadow-xl bg-gradient-to-br from-slate-950 to-slate-900 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute right-0 top-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl"></div>
         <div className="relative max-w-2xl space-y-4">
-          <span className="text-cyan-400 font-bold uppercase tracking-wider text-xs px-3 py-1 bg-cyan-500/10 rounded-full border border-cyan-500/25">Trusted Hiring Partner</span>
+          <span className="text-cyan-400 font-bold uppercase tracking-wider text-xs px-3 py-1 bg-cyan-500/10 rounded-full border border-cyan-500/20 shadow-inner">Trusted Hiring Partner</span>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black">Our Corporate Clientele</h1>
-          <p className="text-slate-300 md:text-lg">
+          <p className="text-slate-400 md:text-lg">
             Forge Consulting is proud to partner with businesses across India, delivering qualified talent models to fuel regional growth.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function Clientele({ onNavigate }: ClienteleProps) {
       <section className="space-y-6">
         <div className="max-w-2xl text-left space-y-2">
           <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">Sectors We Serve</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-455">
             Providing tailored permanent placements and flexible contract staffing for diverse industry verticals.
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function Clientele({ onNavigate }: ClienteleProps) {
         </div>
         <div className="grid grid-cols-2 gap-6 text-center">
           <div className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-750">
-            <p className="text-3xl font-black text-orange-500">200+</p>
+            <p className="text-3xl font-black text-amber-500">200+</p>
             <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Active SME Clients</p>
           </div>
           <div className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-750">
