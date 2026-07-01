@@ -18,8 +18,9 @@ export interface EscalationVerdict {
 // Explicit keywords indicating user wants human
 const HUMAN_KEYWORDS = [
   'human', 'agent', 'person', 'representative', 'recruiter', 'vijay', 
-  'talk to someone', 'real person', 'call me', 'speak', 'support', 'contact',
-  'escalate', 'operator', 'employee', 'staff'
+  'talk', 'speak', 'call', 'support', 'contact', 'connect',
+  'escalate', 'operator', 'employee', 'staff', 'company', 'office', 'team',
+  'tak', 'tlk', 'ppl', 'help', 'hlp'
 ];
 
 // Keywords indicating frustration / dissatisfaction

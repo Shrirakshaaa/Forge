@@ -1,7 +1,11 @@
 import React from 'react';
 import { Target, ShieldCheck, HelpCircle, Layers, HeartHandshake, Eye } from 'lucide-react';
 
-export default function AboutUs() {
+interface AboutUsProps {
+  onNavigate: (page: string) => void;
+}
+
+export default function AboutUs({ onNavigate }: AboutUsProps) {
   return (
     <div className="space-y-12 pb-16 text-left text-slate-100">
       {/* Header Banner */}
@@ -121,6 +125,28 @@ export default function AboutUs() {
               Leveraging regional databases, local networks, and AI-matching to source validated candidates within 48 to 72 hours.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Interactive CTA Section */}
+      <section className="p-8 rounded-2xl bg-slate-950/40 border border-white/5 text-center max-w-xl mx-auto space-y-5">
+        <h3 className="text-xl font-bold text-white">Empowering SME Growth Across India Since 2016</h3>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          Want to know more about our 8 specialized service lines or start a direct staffing enquiry? Contact our team today.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <button 
+            onClick={() => onNavigate('services')}
+            className="bg-slate-900 hover:bg-slate-850 text-amber-450 border border-amber-500/20 hover:border-amber-500/40 font-bold px-6 py-3 rounded-xl transition-all shadow-md flex items-center gap-1.5 text-xs shadow-amber-500/10"
+          >
+            Review Services
+          </button>
+          <button 
+            onClick={() => onNavigate('contact')}
+            className="bg-slate-900 hover:bg-slate-850 text-white px-6 py-3 border border-white/5 hover:border-white/10 rounded-xl font-bold transition-all text-xs"
+          >
+            Direct Contact
+          </button>
         </div>
       </section>
     </div>

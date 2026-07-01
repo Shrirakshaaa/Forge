@@ -19,8 +19,10 @@ export default function App() {
   });
 
   // Assistant coordination state
-  const [assistantFlow, setAssistantFlow] = useState<'job_seeker' | 'employer' | 'support' | 'services' | null>(null);
+  const [assistantFlow, setAssistantFlow] = useState<'job_seeker' | 'employer' | 'support' | 'services' | 'general' | null>(null);
+  const [assistantDetails, setAssistantDetails] = useState<Record<string, any> | null>(null);
   const [assistantKey, setAssistantKey] = useState<number>(0);
+  const [isCorporateHubOpen, setIsCorporateHubOpen] = useState<boolean>(false);
 
   // Dark/Light theme class handler
   useEffect(() => {
@@ -40,16 +42,19 @@ export default function App() {
   };
 
   // Helper to force open assistant in specific state
-  const openAssistantInFlow = (flow: string = 'general') => {
+  const openAssistantInFlow = (flow: string = 'general', extraDetails: Record<string, any> | null = null) => {
     if (flow.startsWith('services')) {
       setAssistantFlow('services');
     } else if (flow === 'job_seeker') {
       setAssistantFlow('job_seeker');
     } else if (flow === 'employer') {
       setAssistantFlow('employer');
+    } else if (flow === 'general') {
+      setAssistantFlow('general');
     } else {
       setAssistantFlow(null);
     }
+    setAssistantDetails(extraDetails);
     setAssistantKey(prev => prev + 1);
   };
 
@@ -63,7 +68,7 @@ export default function App() {
       case 'home':
         return <Home onNavigate={navigateTo} onOpenAssistant={openAssistantInFlow} />;
       case 'about':
-        return <AboutUs />;
+        return <AboutUs onNavigate={navigateTo} />;
       case 'services':
         return <Services onOpenAssistant={openAssistantInFlow} />;
       case 'employers':
@@ -71,9 +76,9 @@ export default function App() {
       case 'jobseekers':
         return <JobSeekers onOpenAssistant={openAssistantInFlow} />;
       case 'clientele':
-        return <Clientele onNavigate={navigateTo} />;
+        return <Clientele onNavigate={navigateTo} onOpenAssistant={openAssistantInFlow} />;
       case 'testimonials':
-        return <Testimonials />;
+        return <Testimonials onNavigate={navigateTo} onOpenAssistant={openAssistantInFlow} />;
       case 'contact':
         return <Contact />;
       case 'recruiter':
@@ -193,24 +198,29 @@ export default function App() {
           </nav>
 
           {/* Right Action buttons */}
-          <div className="flex items-center gap-3">
-            {/* SaaS Console Selector */}
+          <div className="flex items-center gap-3">            {/* SaaS Console Selector */}
             <div className="relative group/portal z-50">
-              <button className="flex items-center gap-1.5 bg-slate-900 text-white dark:bg-slate-800 border border-slate-700/50 hover:border-amber-500/35 text-xs font-bold px-4 py-2 rounded-xl hover:bg-slate-950 dark:hover:bg-slate-750 transition-all shadow-md">
+              <button 
+                onClick={() => setIsCorporateHubOpen(prev => !prev)}
+                className="flex items-center gap-1.5 bg-slate-900 text-white dark:bg-slate-800 border border-slate-700/50 hover:border-amber-500/35 text-xs font-bold px-4 py-2 rounded-xl hover:bg-slate-950 dark:hover:bg-slate-750 transition-all shadow-md"
+              >
                 Corporate Hub
-                <ChevronDown size={14} className="group-hover/portal:rotate-180 transition-transform" />
+                <ChevronDown size={14} className={`group-hover/portal:rotate-180 transition-transform ${isCorporateHubOpen ? 'rotate-180' : ''}`} />
               </button>
-              
-              <div className="absolute right-0 top-full mt-2 w-48 bg-slate-900 border border-white/5 rounded-xl shadow-2xl p-1.5 space-y-1 opacity-0 pointer-events-none group-hover/portal:opacity-100 group-hover/portal:pointer-events-auto transition-all duration-200">
+              <div className={`absolute right-0 top-full mt-2 w-48 bg-slate-900 border border-white/5 rounded-xl shadow-2xl p-1.5 space-y-1 transition-all duration-200 ${
+                isCorporateHubOpen 
+                  ? 'opacity-100 pointer-events-auto' 
+                  : 'opacity-0 pointer-events-none group-hover/portal:opacity-100 group-hover/portal:pointer-events-auto'
+              }`}>
                 <button 
-                  onClick={() => navigateTo('recruiter')}
+                  onClick={() => { navigateTo('recruiter'); setIsCorporateHubOpen(false); }}
                   className="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold hover:bg-white/5 text-slate-350 hover:text-white flex items-center gap-2"
                 >
                   <UserCheck size={14} className="text-amber-550" />
                   Recruiter Workspace
                 </button>
                 <button 
-                  onClick={() => navigateTo('admin')}
+                  onClick={() => { navigateTo('admin'); setIsCorporateHubOpen(false); }}
                   className="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold hover:bg-white/5 text-slate-350 hover:text-white flex items-center gap-2"
                 >
                   <BarChart size={14} className="text-cyan-400" />
@@ -240,6 +250,8 @@ export default function App() {
           <span onClick={() => navigateTo('clientele')} className={`px-2 shrink-0 ${currentPage==='clientele'?'text-amber-500 font-bold':''}`}>Clientele</span>
           <span onClick={() => navigateTo('testimonials')} className={`px-2 shrink-0 ${currentPage==='testimonials'?'text-amber-500 font-bold':''}`}>Reviews</span>
           <span onClick={() => navigateTo('contact')} className={`px-2 shrink-0 ${currentPage==='contact'?'text-amber-500 font-bold':''}`}>Contact</span>
+          <span onClick={() => navigateTo('recruiter')} className={`px-2 shrink-0 ${currentPage==='recruiter'?'text-amber-500 font-bold':''}`}>Recruiter</span>
+          <span onClick={() => navigateTo('admin')} className={`px-2 shrink-0 ${currentPage==='admin'?'text-amber-500 font-bold':''}`}>Admin</span>
         </div>
       </header>
 
@@ -310,6 +322,7 @@ export default function App() {
         key={assistantKey}
         embedded={false} 
         initialFlow={assistantFlow}
+        initialDetails={assistantDetails}
       />
     </div>
   );

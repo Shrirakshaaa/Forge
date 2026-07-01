@@ -1,7 +1,12 @@
 import React from 'react';
 import { Quote, Star } from 'lucide-react';
 
-export default function Testimonials() {
+interface TestimonialsProps {
+  onNavigate: (page: string) => void;
+  onOpenAssistant: (type?: string) => void;
+}
+
+export default function Testimonials({ onNavigate, onOpenAssistant }: TestimonialsProps) {
   const corporateTestimonials = [
     {
       quote: "Forge Consulting transformed our technical hiring pipeline. Sourcing qualified developers in Hyderabad had become a bottleneck, but their pre-screened candidate dossiers saved our engineering managers countless hours.",
@@ -97,6 +102,28 @@ export default function Testimonials() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Interactive CTA Section */}
+      <section className="p-8 rounded-2xl bg-slate-950/40 border border-white/5 text-center max-w-xl mx-auto space-y-5">
+        <h3 className="text-xl font-bold text-white">Ready to start your sourcing sprint or find your next role?</h3>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          Whether you want to file corporate hiring requirements or search for verified career openings, our AI onboarding assistant is ready to help.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <button 
+            onClick={() => onOpenAssistant('employer')}
+            className="bg-slate-900 hover:bg-slate-850 text-amber-400 border border-amber-500/20 hover:border-amber-500/40 font-bold px-6 py-3 rounded-xl transition-all shadow-md flex items-center gap-1.5 text-xs shadow-amber-500/10"
+          >
+            I am Hiring
+          </button>
+          <button 
+            onClick={() => onOpenAssistant('job_seeker')}
+            className="bg-slate-900 hover:bg-slate-850 text-white px-6 py-3 border border-white/5 hover:border-white/10 rounded-xl font-bold transition-all text-xs"
+          >
+            I am a Job Seeker
+          </button>
         </div>
       </section>
     </div>

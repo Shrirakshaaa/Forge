@@ -7,7 +7,8 @@ import type { ConversationSession } from '../../lib/ai/escalation';
 
 interface ForgeAssistantProps {
   embedded?: boolean;
-  initialFlow?: 'job_seeker' | 'employer' | 'support' | 'services' | null;
+  initialFlow?: 'job_seeker' | 'employer' | 'support' | 'services' | 'general' | null;
+  initialDetails?: Record<string, any> | null;
 }
 
 interface Message {
@@ -21,7 +22,7 @@ interface Message {
   };
 }
 
-export default function ForgeAssistant({ embedded = false, initialFlow = null }: ForgeAssistantProps) {
+export default function ForgeAssistant({ embedded = false, initialFlow = null, initialDetails = null }: ForgeAssistantProps) {
   const [isOpen, setIsOpen] = useState(embedded);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
@@ -64,12 +65,53 @@ export default function ForgeAssistant({ embedded = false, initialFlow = null }:
   useEffect(() => {
     if (initialFlow) {
       setIsOpen(true);
-      if (initialFlow === 'job_seeker') handleSelectOption("I'm looking for a job");
+      if (initialFlow === 'job_seeker') {
+        if (initialDetails && (initialDetails.skills || initialDetails.role)) {
+          setFlowState('job_seeker');
+          const prefilled = {
+            role: initialDetails.role || '',
+            skills: initialDetails.skills || '',
+            experience: '3-5 Years',
+            location: 'Hyderabad (HQ)',
+            salary: '5-10 LPA'
+          };
+          
+          setSession(prev => ({
+            ...prev,
+            visitorType: 'Job Seeker',
+            collectedDetails: prefilled
+          }));
+
+          setIsTyping(true);
+          setTimeout(() => {
+            setIsTyping(false);
+            const result = analyzeCandidate(prefilled.skills, prefilled.role, "3");
+            const userMsg: Message = { sender: 'user', text: `Analyze my profile for ${prefilled.role || 'Software Developer'}`, timestamp: new Date() };
+            const aiMsg: Message = {
+              sender: 'ai',
+              text: `Matrix complete. Sourced match score is computed at ${result.score}% for role: ${prefilled.role || 'Software Developer'}.`,
+              timestamp: new Date(),
+              card: {
+                type: 'resume_analysis',
+                data: { details: prefilled, result }
+              },
+              options: ["Get Career Roadmap", "Practice Mock Interview", "Talk to Recruiter", "Finished"]
+            };
+            setMessages([userMsg, aiMsg]);
+            setSession(prev => ({
+              ...prev,
+              collectedDetails: { ...prefilled, analysisResult: result }
+            }));
+          }, 800);
+        } else {
+          handleSelectOption("I'm looking for a job");
+        }
+      }
       else if (initialFlow === 'employer') handleSelectOption("I'm hiring / I'm an employer");
       else if (initialFlow === 'support') handleSelectOption("I have a question about an existing engagement with Forge");
       else if (initialFlow === 'services') handleSelectOption("I want to know more about Forge's services");
     }
-  }, [initialFlow]);
+  }, [initialFlow, initialDetails]);
 
   const resetAssistant = () => {
     const welcomeMsg: Message = {
@@ -767,8 +809,8 @@ export default function ForgeAssistant({ embedded = false, initialFlow = null }:
 
   const renderLayout = () => {
     return (
-      <div className={`flex flex-col h-full bg-[#0b101c] border border-white/5 rounded-2xl overflow-hidden ${
-        embedded ? 'shadow-sm min-h-[580px] w-full' : 'w-[360px] sm:w-[410px] h-[550px] shadow-2xl fixed bottom-24 right-6 z-[9998] animate-slide-up'
+      <div className={`flex flex-col bg-[#0b101c] border border-white/5 rounded-2xl overflow-hidden ${
+        embedded ? 'shadow-sm h-full min-h-[580px] w-full' : 'w-[360px] sm:w-[410px] h-[550px] max-h-[calc(100vh-120px)] shadow-2xl fixed bottom-24 right-6 z-[9998] animate-slide-up'
       }`}>
         
         {/* Assistant Header */}
